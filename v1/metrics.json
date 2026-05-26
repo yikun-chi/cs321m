@@ -1,0 +1,173 @@
+{
+  "alpha": 1e-06,
+  "artifact_path": "C:\\Users\\yikun\\Documents\\CS321M\\experiments\\v001_pge_lite\\model.joblib",
+  "batch_size": 100000,
+  "dataset": "aims-foundations/measurement-db",
+  "elapsed_seconds": 1051.69,
+  "epochs": 1,
+  "max_rows": null,
+  "n_features": 1048576,
+  "seed": 321,
+  "split": "item",
+  "split_train_rows": 3533457,
+  "split_val_rows": 910340,
+  "total_rows": 4443797,
+  "val_frac": 0.2,
+  "validation": {
+    "accuracy_at_0_5": 0.7641232945932289,
+    "brier": 0.15805300462882013,
+    "log_loss": 0.47471997941116884,
+    "negative_log_loss": -0.47471997941116884,
+    "per_benchmark": {
+      "afrimedqa": {
+        "accuracy_at_0_5": 0.6552851274349574,
+        "brier": 0.21748897341777013,
+        "log_loss": 0.6263278243793423,
+        "negative_log_loss": -0.6263278243793423,
+        "positive_rate": 0.6455673837183621,
+        "roc_auc": 0.648034714706377,
+        "rows": 22639
+      },
+      "agentdojo": {
+        "accuracy_at_0_5": 0.7743760100556653,
+        "brier": 0.1536916776798831,
+        "log_loss": 0.47156912736574846,
+        "negative_log_loss": -0.47156912736574846,
+        "positive_rate": 0.3101993176512839,
+        "roc_auc": 0.8249279283504676,
+        "rows": 11138
+      },
+      "ai2d_test": {
+        "accuracy_at_0_5": 0.752413592720261,
+        "brier": 0.1686607128108348,
+        "log_loss": 0.509299954363082,
+        "negative_log_loss": -0.509299954363082,
+        "positive_rate": 0.7186034840260443,
+        "roc_auc": 0.7724008085792016,
+        "rows": 151434
+      },
+      "androidworld": {
+        "accuracy_at_0_5": 0.8245614035087719,
+        "brier": 0.14489502116356534,
+        "log_loss": 0.4629546695468704,
+        "negative_log_loss": -0.4629546695468704,
+        "positive_rate": 0.8245614035087719,
+        "roc_auc": 0.7297872340425533,
+        "rows": 57
+      },
+      "bfcl": {
+        "accuracy_at_0_5": 0.7375644743541496,
+        "brier": 0.17920828572781405,
+        "log_loss": 0.5360684731066149,
+        "negative_log_loss": -0.5360684731066149,
+        "positive_rate": 0.6099329245345672,
+        "roc_auc": 0.7758158592120636,
+        "rows": 90346
+      },
+      "cybench": {
+        "accuracy_at_0_5": 0.7941176470588235,
+        "brier": 0.19215054524928257,
+        "log_loss": 0.6020888349079634,
+        "negative_log_loss": -0.6020888349079634,
+        "positive_rate": 0.1568627450980392,
+        "roc_auc": 0.1620639534883721,
+        "rows": 102
+      },
+      "hle": {
+        "accuracy_at_0_5": 0.6567222006974041,
+        "brier": 0.22456582964550775,
+        "log_loss": 0.6493991052504212,
+        "negative_log_loss": -0.6493991052504212,
+        "positive_rate": 0.34289035257652073,
+        "roc_auc": 0.6150930071420957,
+        "rows": 2581
+      },
+      "livecodebench": {
+        "accuracy_at_0_5": 0.7310645644963424,
+        "brier": 0.18337753672496782,
+        "log_loss": 0.5485269669755842,
+        "negative_log_loss": -0.5485269669755842,
+        "positive_rate": 0.4751995395822921,
+        "roc_auc": 0.7992497204145818,
+        "rows": 66027
+      },
+      "matharena": {
+        "accuracy_at_0_5": 0.6386877493719522,
+        "brier": 0.23592260019835337,
+        "log_loss": 0.6902558688831003,
+        "negative_log_loss": -0.6902558688831003,
+        "positive_rate": 0.5596768632087089,
+        "roc_auc": 0.7154422012136119,
+        "rows": 20301
+      },
+      "mathvista_mini": {
+        "accuracy_at_0_5": 0.730949680919663,
+        "brier": 0.18420614172561386,
+        "log_loss": 0.5548187770713402,
+        "negative_log_loss": -0.5548187770713402,
+        "positive_rate": 0.26985079936851,
+        "roc_auc": 0.6834638662064427,
+        "rows": 44973
+      },
+      "mmbench_v11": {
+        "accuracy_at_0_5": 0.8620890908578628,
+        "brier": 0.09515948043037331,
+        "log_loss": 0.30220974422054964,
+        "negative_log_loss": -0.30220974422054964,
+        "positive_rate": 0.8338089622166855,
+        "roc_auc": 0.8901523281318284,
+        "rows": 248443
+      },
+      "mmlupro": {
+        "accuracy_at_0_5": 0.6602885767367562,
+        "brier": 0.21808966259319235,
+        "log_loss": 0.6301680424479509,
+        "negative_log_loss": -0.6301680424479509,
+        "positive_rate": 0.49342802076641257,
+        "roc_auc": 0.7137736657849223,
+        "rows": 115186
+      },
+      "mtbench": {
+        "accuracy_at_0_5": 1.0,
+        "brier": 0.016432538294834882,
+        "log_loss": 0.11690924434198359,
+        "negative_log_loss": -0.11690924434198359,
+        "positive_rate": 1.0,
+        "roc_auc": null,
+        "rows": 187
+      },
+      "rewardbench": {
+        "accuracy_at_0_5": 0.7534487381938444,
+        "brier": 0.16851002425887623,
+        "log_loss": 0.5095832342500948,
+        "negative_log_loss": -0.5095832342500948,
+        "positive_rate": 0.723812928919743,
+        "roc_auc": 0.7583869504277632,
+        "rows": 100689
+      },
+      "swebench": {
+        "accuracy_at_0_5": 0.5756136672011841,
+        "brier": 0.24609717684108384,
+        "log_loss": 0.6873141016167175,
+        "negative_log_loss": -0.6873141016167175,
+        "positive_rate": 0.48877513260145555,
+        "roc_auc": 0.6196243054057047,
+        "rows": 16214
+      },
+      "ultrafeedback": {
+        "accuracy_at_0_5": 1.0,
+        "brier": 0.00013101752581774528,
+        "log_loss": 0.0038840983730466876,
+        "negative_log_loss": -0.0038840983730466876,
+        "positive_rate": 1.0,
+        "roc_auc": null,
+        "rows": 20023
+      }
+    },
+    "positive_rate": 0.662195443460685,
+    "roc_auc": 0.8308972803968093,
+    "rows": 910340,
+    "selected_text_weight": 0.9
+  },
+  "version": "v001_pge_lite"
+}

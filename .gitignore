@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+data/
+*.parquet
+*.npy
+*.npz
+
+*.joblib
+submission.zip
+*.log
