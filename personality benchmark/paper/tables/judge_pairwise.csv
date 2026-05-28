@@ -1,0 +1,4 @@
+judge_a,judge_b,pearson_r
+claude_haiku_45,gemini_25_flash_lite,0.6949148431649756
+claude_haiku_45,openai_gpt54_nano,0.7634837035559691
+gemini_25_flash_lite,openai_gpt54_nano,0.6863534007456299

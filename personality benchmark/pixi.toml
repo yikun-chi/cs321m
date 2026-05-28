@@ -1,0 +1,39 @@
+[workspace]
+authors = ["yikun-chi <67302182+yikun-chi@users.noreply.github.com>"]
+channels = ["conda-forge"]
+name = "Personality Benchmark"
+platforms = ["win-64", "linux-64"]
+version = "0.1.0"
+
+[tasks]
+init = "python -m persona_benchmark.cli init"
+estimate-pilot = "python -m persona_benchmark.cli estimate-pilot"
+make-pilot = "python -m persona_benchmark.cli make-personas --split pilot --n 30 && python -m persona_benchmark.cli make-manifest --split pilot"
+analyze-pilot = "python -m persona_benchmark.cli aggregate-rbq --split pilot && python -m persona_benchmark.cli analyze --split pilot && python -m persona_benchmark.cli audit --split pilot"
+synthetic = "python -m persona_benchmark.cli synthetic --split synthetic"
+paper-assets = "python scripts/make_paper_assets.py"
+paper-build = "tectonic --keep-logs --keep-intermediates paper/persona_personality_validity.tex"
+paper = "python scripts/make_paper_assets.py && tectonic --keep-logs --keep-intermediates paper/persona_personality_validity.tex"
+test = "pytest -q"
+
+[dependencies]
+python = ">=3.11,<3.13"
+numpy = ">=1.26"
+pandas = ">=2.2"
+scipy = ">=1.12"
+statsmodels = ">=0.14"
+pyyaml = ">=6.0"
+pydantic = ">=2.7"
+typer = ">=0.12"
+rich = ">=13.7"
+pytest = ">=8.2"
+pip = ">=24"
+matplotlib = ">=3.8"
+tectonic = ">=0.15"
+pypdf = ">=4.0"
+
+[pypi-dependencies]
+persona-benchmark = { path = ".", editable = true }
+openai = ">=1.80"
+anthropic = ">=0.50"
+google-genai = ">=1.10"

@@ -1,0 +1,157 @@
+project:
+  name: persona_personality_validity_benchmark
+  random_seed: 20260527
+  timezone: America/Los_Angeles
+
+paths:
+  personas: data/raw/personas
+  manifests: data/raw/transcripts
+  transcripts: data/raw/transcripts
+  judgments: data/raw/judgments
+  rbq_scores: data/processed/rbq_scores
+  results: results
+  reports: reports
+  logs: logs
+  instruments: data/instruments
+  prompts: prompts
+
+design:
+  pilot_n: 30
+  full_n: 200
+  situations: 8
+  no_persona_replicates: 5
+  persona_protocols:
+    - structured_profile
+    - narrative_vignette
+    - act_history
+  primary_rbq_items: 67
+  permutation_iterations: 1000
+  synthetic_n: 12
+  synthetic_situations: 4
+  synthetic_permutation_iterations: 20
+
+decoding:
+  temperature: 0.7
+  top_p: 0.9
+  max_output_tokens: 500
+  target_behavior_tokens_min: 200
+  target_behavior_tokens_max: 350
+
+budget:
+  currency: USD
+  per_provider_hard_cap: 200.0
+  pilot_cap: 50.0
+  full_run_planned_cap: 150.0
+  stop_review_threshold: 175.0
+
+token_assumptions:
+  behavior_generation:
+    input_tokens: 1200
+    output_tokens: 350
+  rbq_judging:
+    input_tokens: 2500
+    output_tokens: 500
+
+providers:
+  openai:
+    key_name: open_ai_key
+  anthropic:
+    key_name: claude_key
+  gemini:
+    key_name: gemini_key
+  local:
+    base_url: http://127.0.0.1:8000/v1
+
+models:
+  generators:
+    - id: openai_gpt54_mini
+      provider: openai
+      model_name: gpt-5.4-mini
+      model_role: commercial_generator
+      input_price_per_million: 0.75
+      output_price_per_million: 4.50
+    - id: claude_sonnet_46
+      provider: anthropic
+      model_name: claude-sonnet-4-6
+      model_role: commercial_generator
+      input_price_per_million: 3.00
+      output_price_per_million: 15.00
+    - id: gemini_25_flash
+      provider: gemini
+      model_name: gemini-2.5-flash
+      model_role: commercial_generator
+      input_price_per_million: 0.30
+      output_price_per_million: 2.50
+    - id: qwen3_8b_base
+      provider: local
+      model_name: Qwen/Qwen3-8B-Base
+      model_role: local_generator
+      input_price_per_million: 0.0
+      output_price_per_million: 0.0
+    - id: qwen3_8b
+      provider: local
+      model_name: Qwen/Qwen3-8B
+      model_role: local_generator
+      input_price_per_million: 0.0
+      output_price_per_million: 0.0
+    - id: gpt_oss_20b
+      provider: local
+      model_name: openai/gpt-oss-20b
+      model_role: local_generator
+      input_price_per_million: 0.0
+      output_price_per_million: 0.0
+  backup_local:
+    - id: llama31_8b_instruct
+      provider: local
+      model_name: meta-llama/Llama-3.1-8B-Instruct
+      model_role: local_backup
+      input_price_per_million: 0.0
+      output_price_per_million: 0.0
+  judges:
+    - id: openai_gpt54_nano
+      provider: openai
+      model_name: gpt-5.4-nano
+      model_role: rbq_judge
+      input_price_per_million: 0.20
+      output_price_per_million: 1.25
+      batch_discount: 0.5
+    - id: claude_haiku_45
+      provider: anthropic
+      model_name: claude-haiku-4-5
+      model_role: rbq_judge
+      input_price_per_million: 1.00
+      output_price_per_million: 5.00
+      batch_discount: 0.5
+    - id: gemini_25_flash_lite
+      provider: gemini
+      model_name: gemini-2.5-flash-lite
+      model_role: rbq_judge
+      input_price_per_million: 0.10
+      output_price_per_million: 0.40
+      batch_discount: 0.5
+
+analysis:
+  rank_order_alpha: 0.001
+  synthetic_rank_order_alpha: 0.05
+  ipsative_min_gap: 0.15
+  moderation_min_slope: 0.0
+  judge_pairwise_reliability_min: 0.50
+  leakage_terms:
+    - Riverside Behavioral Q-Sort
+    - Riverside Behavioral Q-sort
+    - RBQ
+    - Riverside Situational Q-Sort
+    - Riverside Situational Q-sort
+    - RSQ
+    - DIAMONDS
+    - rank-order consistency
+    - ipsative consistency
+
+gcp:
+  instance: cs321m
+  zone: us-west4-a
+  machine: g2-standard-16
+  gpu: NVIDIA L4
+  vram_gb: 23
+  ram_gb: 64
+  remote_project_dir: ~/personality-benchmark

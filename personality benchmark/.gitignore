@@ -1,0 +1,20 @@
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# secrets
+environment.txt
+.env
+
+# generated benchmark artifacts
+data/raw/personas/*.jsonl
+data/raw/transcripts/*.jsonl
+data/raw/judgments/*.jsonl
+data/processed/rbq_scores/*.csv
+results/**/*.csv
+results/**/*.json
+logs/*.csv
+logs/*.jsonl
+__pycache__/
+*.egg-info/
+.pytest_cache/

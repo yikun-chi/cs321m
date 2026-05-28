@@ -1,0 +1,11 @@
+{
+  "judgment_counts": {
+    "claude_haiku_45": 4560,
+    "gemini_25_flash_lite": 4560,
+    "openai_gpt54_nano": 4560
+  },
+  "judgments": 13680,
+  "leakage_hits": 0,
+  "total_cost": 33.48785500000003,
+  "transcripts": 4560
+}

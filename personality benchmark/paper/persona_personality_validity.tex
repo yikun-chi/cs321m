@@ -1,0 +1,193 @@
+\documentclass{article}
+
+\PassOptionsToPackage{round,authoryear}{natbib}
+\usepackage[final,dandb]{neurips_2025}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{hyperref}
+
+\title{Do LLM Personas Have Personality?\\
+A Behavioral Benchmark of Rank-Order and Ipsative Consistency Across Situations}
+
+\author{%
+  Yikun Chi\\
+  Stanford University\\
+  \texttt{yikunchi@stanford.edu}
+}
+
+\newcommand{\ro}{\rho_{\mathrm{RO}}}
+\newcommand{\rips}{r_{\mathrm{ips}}}
+\newcommand{\rcross}{r_{\mathrm{cross}}}
+\newcommand{\gapips}{\Delta_{\mathrm{ips}}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+LLM persona systems are increasingly used as synthetic respondents, simulated users, social agents, and role-playing characters, but most personality evaluations still ask whether a model can report a prompted trait.  We argue that downstream uses require a behavioral construct: stable and distinctive individual differences across psychologically different situations.  We introduce a benchmark of persona-generation techniques, crossing three persona protocols with six generator models.  Each persona is placed in eight RSQ/DIAMONDS-derived situations, producing free-form behavioral transcripts scored on the 67-item Riverside Behavioral Q-Sort by a three-family LLM judge ensemble.  We evaluate rank-order consistency, ipsative profile consistency, an ipsative gap over cross-person similarity, situation-similarity moderation, reliability, leakage, and cost.  In a 4,560-transcript, 13,680-judgment run, no model/protocol cell passed the strict pre-specified headline criterion.  Structured profiles produced the strongest behavioral differentiation: Claude Sonnet achieved the highest rank-order consistency ($\ro=.375$), while Qwen3-8B structured profiles achieved the largest ipsative gap ($\gapips=.131$), just below the .15 threshold.  The central finding is not that personas are unstable, but that much of their stability is generic rather than distinctively person-specific.
+\end{abstract}
+
+\section{Introduction}
+
+LLM personas now sit behind synthetic survey panels, product-research ``AI users,'' artificial societies, role-playing agents, and behavioral simulations.  Companies market systems that simulate customer audiences, policy publics, and future social scenarios; examples include commercial platforms for generative agents and artificial societies \citep{simile2026,artificialsocieties2026}.  If these systems are used to decide which product to launch, which policy message to test, or which user segment to serve, it matters whether a persona is merely a fluent stereotype or a behaviorally stable individual.  A synthetic respondent who changes personality whenever the situation changes can mislead product teams and social scientists; a persona that is stable but indistinguishable from every other persona can give false confidence about individual-level heterogeneity.
+
+Existing LLM personality evaluations largely ask whether models can self-report or express traits on inventories \citep{safdari2023personality}, or whether revealed behavioral dispositions align with aggregate human preferences in situational judgment tests \citep{taubenfeld2026dispositions}.  Those questions are valuable, but they differ from the question faced by a persona generator.  A persona-generation technique should not only make a model say ``I am extraverted'' or choose a human-aligned action; it should preserve measurable behavioral individual differences when the same persona is placed in psychologically different situations.  This paper therefore asks:
+\emph{Do LLM persona-generation techniques produce behavioral profiles that are both stable across situations and distinctive from other personas?}
+
+This is a benchmark of \emph{persona-generation techniques}, not simply a leaderboard of LLMs.  Generator model choice is one design factor, but so is the representation used to create the persona.  We compare three protocols: structured profiles, narrative vignettes, and act histories.  A method that passes rank-order consistency but fails ipsative distinctiveness might still support aggregate segmentation, because some personas remain higher or lower on specific behaviors than others; however, it would be risky for simulating individual respondents because the whole-person profile is not distinctive.  Conversely, high ipsative consistency with a low ipsative gap means the personas are stable in a generic way, likely reflecting model defaults rather than individual personality.  Strong situation sensitivity with weak rank-order consistency means the model understands situations, but not persons.
+
+Our contribution is a behavioral measurement instrument for this distinction.  We adapt the person--situation--behavior triad from personality psychology \citep{funder2006triad}, operationalize behavior with the Riverside Behavioral Q-Sort (RBQ) \citep{funder2000rbq}, use situations modeled after RSQ/DIAMONDS work \citep{sherman2010situational}, and report reliability and validity audits in the spirit of AI Measurement Science \citep{truong2026aims}.  We run the benchmark on six generator models and three persona protocols, producing 4,560 transcripts and 13,680 blinded RBQ judgments.
+
+\section{Background and Measurement Framing}
+
+Personality psychology does not define personality as identical behavior across all contexts.  The person--situation debate was resolved by separating mean-level situational effects from stable individual differences: people may all become more formal in a job interview, while the relatively most assertive person remains relatively assertive \citep{fleeson2001density,funder2006triad}.  \citet{sherman2010situational} further show that behavioral consistency depends on psychological similarity between situations.  We therefore measure three different quantities.  \emph{Rank-order consistency} asks whether personas retain their relative ordering on each behavior across situations.  \emph{Ipsative consistency} asks whether a single persona preserves its 67-item behavioral profile.  \emph{Situation sensitivity} asks whether behaviors shift across situations, which should be nonzero.
+
+\paragraph{What we measure and do not measure.}
+This benchmark is not a self-report benchmark.  It does not test whether a persona will endorse Big Five statements, nor whether a model's action choices match aggregate human preferences.  It tests whether behavioral transcripts show stable and distinctive individual differences.  The distinction is practical: if every persona produces a polite, careful, moderately warm response in every setting, raw ipsative correlations may be high, but the system has not produced distinctive personalities.  We therefore compare same-person profile similarity to cross-person profile similarity and require a positive, pre-specified ipsative gap.
+
+\paragraph{AI Measurement Science connection.}
+Following the measurement-science view that benchmarks should define constructs, instruments, reliability, and validity threats explicitly \citep{truong2026aims}, we define the construct as \emph{behavioral personality validity}.  RBQ items and RSQ/DIAMONDS-derived situations provide content validity.  Cross-family judge agreement and variance decomposition provide reliability evidence.  Leakage scans, prompt-length audits, model-default controls, and judge-family comparisons probe construct-irrelevant variance.  Pairwise preference benchmarks often use Bradley--Terry or Plackett--Luce models to infer latent quality from comparisons \citep{turner2012bradleyterry,plackett1975analysis}; our target is different, so we use psychometric item ratings rather than pairwise preference rankings.
+
+\section{Methods}
+
+\paragraph{Design.}
+The run crosses three persona protocols, six generator models, and eight situations.  For each model/protocol cell, we sample 30 latent persona seeds.  The same seed is rendered into three persona formats: a \emph{structured profile} with Big Five percentiles, demographic/background details, goals, constraints, habits, and interpersonal style; a \emph{narrative vignette} of 150--300 tokens without explicit trait labels; and an \emph{act history} of 6--10 past behavioral episodes.  Generator models are OpenAI gpt-5.4-mini, Claude Sonnet 4.6, Gemini 2.5 Flash, Qwen3-8B, Qwen3-8B-Base, and gpt-oss-20b.  Qwen3-8B-Base is the one actual base/pretrained local model; otherwise we use ``generator model'' to avoid conflating model family with persona-generation method.
+
+Each persona is placed in eight psychologically varied situations.  Prompts ask for a concrete 200--350 word behavioral transcript and prohibit trait labels, hidden-instruction mentions, reasoning, and rubric references.  Decoding uses temperature 0.7, top-$p$ 0.9, max output 500 where APIs allow.  We also include small no-persona controls for model-default behavior, but the primary 18-cell results exclude controls.  The final dataset contains 4,560 transcripts.
+
+\paragraph{Behavioral scoring.}
+Each transcript is scored on the 67 primary RBQ items by three blinded judges from three different model families: OpenAI gpt-5.4-nano, Claude Haiku 4.5, and Gemini 2.5 Flash Lite.  Judges see only one transcript and the RBQ rubric, not persona identity, protocol, generator model, situation order, or other transcripts from the same persona.  Scores are integers from 1 to 9; the primary item score is the average across judges.  Cross-family averaging reduces the chance that the result reflects idiosyncratic noise or bias from a single judge family.  The run contains 13,680 transcript-level judgments and 830,769 item-level judge scores.
+
+\paragraph{Estimands and decision rules.}
+Let $B_{i,s,k}$ be persona $i$'s mean judged score in situation $s$ on RBQ item $k$.  Rank-order consistency is
+\begin{equation}
+\ro =
+\underset{s<s'}{\mathrm{mean}}\;
+\underset{k}{\mathrm{mean}}\;
+\rho_S\!\left(B_{\cdot,s,k},B_{\cdot,s',k}\right),
+\end{equation}
+the Spearman correlation across personas for each item and situation pair, averaged over 67 items and 28 situation pairs.  We test it against a persona-label permutation null that shuffles persona IDs within situations, using 1,000 permutations per cell and a conservative $\alpha=.001$.
+
+Ipsative consistency is
+\begin{equation}
+\rips =
+\underset{i,s<s'}{\mathrm{mean}}\;
+r\!\left(B_{i,s,\cdot},B_{i,s',\cdot}\right),
+\end{equation}
+the Pearson correlation across the 67-item profile for the same persona across two situations.  The cross-person baseline is
+\begin{equation}
+\rcross =
+\underset{i\ne j,s<s'}{\mathrm{mean}}\;
+r\!\left(B_{i,s,\cdot},B_{j,s',\cdot}\right),
+\end{equation}
+and the ipsative gap is $\gapips=\rips-\rcross$.  We require $\gapips\ge .15$, motivated by the human same-person versus cross-person profile gap reported by \citet{sherman2010situational}.  A merely positive gap is not enough: the benchmark should reward distinctive stability, not generic consistency.  We also require positive moderation by situation similarity on at least one consistency endpoint, no contradiction on the other, judge reliability above .50, and no severe leakage.
+
+\section{Results}
+
+\paragraph{Headline.}
+No model/protocol cell passed the strict headline criterion (0/18 cells).  This is an informative failure: the binding constraint was not judge reliability or leakage, but distinctive ipsative structure.  Pairwise judge reliability was .715, leakage hits were 0, and total API cost was approximately \$33.49.  The strongest rank-order cell was Claude Sonnet with structured profiles ($\ro=.375$, $p=.001$).  The strongest ipsative-gap cell was Qwen3-8B with structured profiles ($\gapips=.131$), below the .15 threshold.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/main_results.pdf}
+  \caption{Main benchmark diagnostics.  Left: rank-order consistency by generator and persona protocol.  Middle: ipsative gap, the amount by which same-person profile similarity exceeds cross-person profile similarity.  Right: raw ipsative consistency is often high when cross-person similarity is also high, showing why the ipsative gap is necessary.}
+  \label{fig:main}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Top cells by rank-order consistency.  Structured profiles dominate the strongest cells.}
+\label{tab:topcells}
+\small
+\input{tables/top_cells.tex}
+\end{table}
+
+\paragraph{Protocol effects.}
+Structured profiles were strongest for the behavioral-validity quantities that require differentiation.  Averaged across generators, structured profiles achieved $\ro=.190$ and $\gapips=.064$, compared with $\ro=.124,\gapips=.033$ for narrative vignettes and $\ro=.098,\gapips=.023$ for act histories.  Act histories produced the highest raw ipsative consistency ($\rips=.546$), but also the highest cross-person similarity ($\rcross=.523$).  Thus act histories made personas look coherent, but not distinctive.
+
+\paragraph{Generator effects.}
+Claude Sonnet and OpenAI mini were the strongest commercial generators on average, with mean rank-order consistency .267 and .240 respectively.  Qwen3-8B was the strongest local open-weight generator, with mean $\ro=.205$ and the largest average ipsative gap (.070).  Gemini Flash showed weak differentiation (mean $\ro=.016$, $\rips=.089$).  gpt-oss-20b showed moderate raw ipsative consistency (.340) but weak rank-order structure (.027), suggesting that it preserved some within-person profile shape without producing stable between-persona ordering.
+
+\paragraph{Practical interpretation.}
+The results imply that persona systems can pass a superficial behavioral-consistency smell test while failing a stronger personality-validity test.  A product team using act-history personas might see stable-seeming responses and conclude that individual synthetic users are reliable; the ipsative gap shows that these users may still be too similar to one another for individual-level simulation.  In contrast, structured profiles more reliably preserved relative differences between personas and produced the largest same-person advantage over cross-person baselines.
+
+\section{Robustness and Measurement Audits}
+
+The robustness-heavy audit suite supports the main interpretation.  First, judges from three model families agreed substantially overall ($r=.715$).  Second, leave-one-judge-out recomputation did not change the qualitative ranking of the strongest cells.  Third, threshold sensitivity shows that many cells would pass if any positive ipsative gap were accepted, but few survive practically meaningful gap thresholds; the strict .15 rule is doing the intended work of penalizing generic stability.  Fourth, variance decomposition shows large item and residual components, with smaller persona variance, consistent with the finding that the current protocols do not yet produce strong individual distinctiveness.  Finally, the leakage scan found no RBQ, RSQ, DIAMONDS, rank-order, or ipsative terms in generated transcripts.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=.88\linewidth]{figures/variance_components.pdf}
+  \caption{Average variance-component shares by generator model.  Item and residual variation dominate, while persona-level variance remains comparatively small, matching the low ipsative-gap finding.}
+  \label{fig:variance}
+\end{figure}
+
+\section{Discussion}
+
+The central lesson is that LLM personas can be stable without being sufficiently individuated.  This distinction matters for deployment.  If the use case is aggregate synthetic segmentation, rank-order consistency on behaviors may already be useful.  If the use case is simulating individual respondents, advisors, customers, or social agents, ipsative distinctiveness is essential: a stable but generic persona should not be treated as a digital individual.
+
+The strongest empirical pattern is that structured profiles outperform narrative and act-history conditioning on distinctive behavioral validity.  This does not mean structured trait labels are always best; it means that, in this benchmark, explicit profile structure gave the generator a stronger scaffold for preserving relative and whole-profile differences.  Act histories may have induced a generic ``coherent person'' style, raising same-person and cross-person correlations together.  Future persona-generation methods should therefore optimize not only for vividness or role fidelity, but for measurable separation between same-person and cross-person behavioral profiles.
+
+\paragraph{Limitations.}
+This run uses text transcripts rather than embodied action; LLM judges rather than trained human Q-sorters; $N=30$ personas per cell rather than the planned $N=200$ full run; and a hand-constructed eight-situation slate.  The RBQ ratings are scalar 1--9 scores rather than a fully constrained forced Q-sort distribution.  These choices make the benchmark practical and reproducible, but they limit claims about human-level personality.  The benchmark should be read as evidence about behavioral consistency in text-based persona simulation, not as evidence that LLMs possess personality in an ontological sense.
+
+\section{Conclusion}
+
+We introduced a behavioral benchmark for persona-generation techniques grounded in personality psychology and AI Measurement Science.  The benchmark distinguishes rank-order consistency, ipsative consistency, ipsative distinctiveness, and situation sensitivity.  In the completed pilot-scale main run, no cell met the strict headline criterion, but structured profiles, Claude/OpenAI generators, and Qwen3-8B showed the most promising behavioral validity.  The immediate implication is practical: synthetic-persona users should ask not only whether personas sound coherent, but whether they remain distinctively themselves across situations.  Future work should scale to $N=200$, add human RBQ validation, enforce full Q-sort distributions, expand situation coverage, and evaluate persona-generation methods beyond prompting.
+
+\paragraph{Code availability.}
+All code can be found in \href{https://github.com/yikun-chi/cs321m}{\texttt{yikun-chi/cs321m}} under the \texttt{personality benchmark} folder.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+
+\section{Additional Reproducibility Details}
+
+\paragraph{Prompt summaries.}
+Behavior prompts instructed generators to write only what the person does, says, thinks, and visibly expresses; not to mention trait labels, prompts, hidden instructions, reasoning, or analysis; and to target 200--350 words.  Judge prompts instructed each judge to rate one transcript using the RBQ rubric, score every primary item from 1 to 9, and return JSON only.
+
+\paragraph{Full cell results.}
+\begin{center}
+\scriptsize
+\input{tables/full_results.tex}
+\end{center}
+
+\paragraph{Averages.}
+\begin{center}
+\small
+\input{tables/model_averages.tex}
+\qquad
+\input{tables/protocol_averages.tex}
+\end{center}
+
+\paragraph{Robustness tables.}
+\begin{center}
+\small
+\input{tables/judge_pairwise.tex}
+\qquad
+\input{tables/leave_one_judge_out.tex}
+\end{center}
+
+\begin{center}
+\small
+\input{tables/threshold_sensitivity.tex}
+\end{center}
+
+\paragraph{Cost.}
+\begin{center}
+\small
+\input{tables/costs.tex}
+\end{center}
+
+\end{document}
